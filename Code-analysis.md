@@ -25,7 +25,7 @@ Repository  Repo = await Github.Repository.Get(User, Repository);
 ```
 Here we get an instance of a GitHubClient, and use it to get the repository defined in the variables previously created.
 ```c#
-if (Repo.Description.Contains("Library") || Repo.Description.Contains("library") || Repo.Description.Contains("LIBRARY")) {
+if (Repo.Description.ToLower().Contains("library")) {
     System.Console.WriteLine("This is a library you dummy!");
     return -1;
 }
